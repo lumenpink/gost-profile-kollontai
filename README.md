@@ -1,46 +1,27 @@
 # gost-profile-kollontai
 
-Perfil de Implementação de Infraestrutura e Ferramental Kollontai para a norma **[GOST](https://codeberg.org/lumenpink/gost)**.
+Perfil Tático de Infraestrutura e Ferramental **Kollontai** (`2.3.0`), subordinado ao **[GOSPLAN 1.1.0](https://gosplan.2lp.in/1.1.0/RULES.md)** e à norma **[GOST 3.1.0](https://gost.2lp.in/3.1.0/RULES.md)**.
 
-## 📌 Sobre
+## 📌 Como Usar no Padrão GOST v3
 
-Este repositório contém a especificação concreta das escolhas de tecnologia, automação, forja de código, testes, CI/CD e implantação adotadas no perfil Kollontai.
+Declare o perfil, a versão imutável e as linguagens em `.gost/profile.toml`:
 
-## 🚀 Como Usar no Padrão GOST
-
-Em projetos que adotam o padrão GOST sob o perfil Kollontai, declare a URL deste perfil no arquivo `GOSTVER` na raiz do seu repositório:
-
-```bash
-# GOSTVER — Declaração de Conformidade com o Padrão GOST
-GOST_VERSION="1.3.0"
-GOST_PROFILE_URL="https://kollontai.2lp.in/profile.md"
-GOST_LANGUAGES="shell,rust,php"
+```toml
+url = "https://kollontai.2lp.in"
+version = "2.3.0"
+languages = ["shell", "rust", "php"]
 ```
 
-O CLI `cccp` utiliza essa diretiva para auditar e sincronizar as regras de conformidade com o ecossistema.
+Provisione ou monte a especificação local com `cccp gost setup` / `cccp profile assemble` e audite com `cccp check --strict`.
 
-## 📄 Conteúdo do Perfil
+## 📄 Artefatos Versionados
 
-O documento canônico completo está publicado na borda em:
-👉 **[kollontai.2lp.in](https://kollontai.2lp.in)** (HTML) ou **[`kollontai.2lp.in/profile.md`](https://kollontai.2lp.in/profile.md)** (Raw Markdown)
-Localmente no repositório: **[`profile.md`](./profile.md)**
-
-Tópicos cobertos:
-1. Forja de código e repositórios remotos (Codeberg/Forgejo)
-2. Gestão de commits e hooks (`cccp`)
-3. Publicação web e documentação (`*.2lp.in` via Cloudflare Workers & Codeberg Pages)
-4. Stack e ferramental padrão de testes (ShellSpec, Cargo/Clippy/Tarpaulin, Pest/Infection/PHPStan, Playwright)
-5. Pipeline de CI/CD (`.forgejo/workflows/ci.yml` e validação local via `act`)
-6. Registro no catálogo central (`~/src/catalog.json`)
-7. Ciclo DD-TDD e comandos de agentes de IA (`DCPD`, `DCP`, `PLAN`, `TDD`, etc.)
-8. Internacionalização (i18n, RTL e matriz das 10 línguas)
-9. Banners e cards sociais (Safe Zone 4:3)
-10. Arquitetura pragmática & estrutura de diretórios
-11. Padrões de sistema e containers (XDG, configs em env, Dockerfiles multi-stage)
+- **Especificação (`2.3.0`):** [`kollontai.2lp.in/2.3.0/RULES.md`](https://kollontai.2lp.in/2.3.0/RULES.md) · [`profile.md`](./profile.md)
+- **Regras Declarativas:** [`kollontai.2lp.in/2.3.0/RULES.toml`](https://kollontai.2lp.in/2.3.0/RULES.toml) · [`rules.toml`](./rules.toml)
+- **Catálogo de Versões:** [`kollontai.2lp.in/versions.json`](https://kollontai.2lp.in/versions.json)
+- **Guia de Migração:** [`kollontai.2lp.in/2.3.0/UPGRADE.md`](https://kollontai.2lp.in/2.3.0/UPGRADE.md)
 
 ## ⚖️ Licença
-
-Licenciado sob [Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC-BY-SA 4.0)](./LICENSE).
 
 | Componente | Licença | Arquivo |
 | :--- | :--- | :--- |

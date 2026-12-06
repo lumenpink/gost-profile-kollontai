@@ -1,15 +1,15 @@
 ---
 standard: "kollontai"
 tier: "tactical"
-version: "2.2.0"
+version: "2.3.0"
 locale: "pt-br"
 authority: "Standards Committee"
-published_at: "2026-11-08"
+published_at: "2026-12-06"
 inherits_from:
   standard: "gosplan"
   tier: "strategic"
-  version: "1.0.0"
-  base_url: "https://gosplan.2lp.in/1.0.0/"
+  version: "1.1.0"
+  base_url: "https://gosplan.2lp.in/1.1.0/"
 ---
 
 # Perfil de Implementação GOST: Kollontai
@@ -95,7 +95,7 @@ Responsável pela proteção e telemetria nas fronteiras públicas do ecossistem
 ### 2.1 Autoridade da Forja Primária e Espelhamento Passivo
 1. **Unidirecionalidade Local (`Zero Dual Push`):** O ambiente local mantém o remote `origin` apontando exclusivamente para a forja primária definida no perfil final. A replicação de código para espelhos externos (Codeberg, GitHub) é responsabilidade exclusiva do *Push Mirror* automático da forja primária (`sync_on_commit: true`).
 2. **Sinalização de Espelhos e Paridade de Metadados:**
-   - O comando `cccp gost sync` mantém `description` (extraído de `summary`), `website` e `topics` (extraídos de `tags` no `.gost/metadata.json`) idênticos entre a forja primária e os espelhos.
+   - O Controlador de Fronteira mantém `description` (extraído de `summary`), `website` e `topics` (extraídos de `tags` no `.gost/metadata.json`) idênticos entre a forja primária e os espelhos.
    - Nos espelhos secundários, a descrição recebe automaticamente o prefixo canônico:
      `[MIRROR / BACKUP] {summary} — Repositório canônico: {primary_forge_url}`
 3. **Configuração Obrigatória de Remotes para Ingestão de PRs:**
@@ -122,7 +122,7 @@ Responsável pela proteção e telemetria nas fronteiras públicas do ecossistem
 
 As regras arquiteturais (DDD/Hexagonal), estruturas de diretórios, templates de `Dockerfile` e comandos de cada linguagem residem nos módulos `specs/languages/<lang>.md` da norma GOST. O perfil Kollontai fixa as versões mínimas homologadas para execução local e nas imagens da esteira:
 
-| Stack (`GOST_LANGUAGES`) | Versão Canônica / Runtime | Runner de Testes & Cobertura (≥90%) | Mutação (Fase 7) | Linter (`-D warnings`) & Formatador |
+| Stack (`.gost/profile.toml`) | Versão Canônica / Runtime | Runner de Testes & Cobertura (≥90%) | Mutação (Fase 7) | Linter (`-D warnings`) & Formatador |
 | :--- | :--- | :--- | :--- | :--- |
 | **`rust`** | `rustc >= 1.100.0` (`edition = "2024"`, target estático `musl`) | `cargo test` + `cargo-llvm-cov` | `cargo-mutants` (`--in-diff`) | `clippy` + `rustfmt` + `cargo-audit` |
 | **`php`** | `PHP >= 8.5.0` (compatibilidade reversa `>= 8.2`, `strict_types=1`) | `pest --coverage --min=90` | `infection` (`--git-diff-lines`) | `phpstan --level=max` (target 8.2) + `pint` + `composer audit` |
@@ -208,7 +208,7 @@ Todo binário distribuído **DEVE** responder aos subcomandos:
 ### 4.4 Topologia de Armazenamento e Distribuição Desacoplada
 A esteira de publicação opera sob o modelo **Produtor–Curador Desacoplado**:
 * **Produtor (Repositório do Software):** Compila o código na esteira, calcula os hashes de integridade (SHA-256), envia os artefatos diretamente para o storage de distribuição, atualiza a cópia de alias e despacha um evento de notificação via API (`repository_dispatch`).
-* **Curador (Repositório Central da Banca):** Ouve os eventos via esteira (`repository_dispatch`), executa auditoria estrita de existência e integridade dos arquivos novos e do histórico ativo, gerencia a retenção no storage conforme o perfil operacional (Lilya), atualiza o catálogo (`catalog.json`) e realiza o deploy.
+* **Curador (Repositório Central / Catálogo Dinâmico):** Ouve os eventos via webhook/esteira (`repository_dispatch`), executa auditoria estrita de existência e integridade dos arquivos novos e do histórico ativo, gerencia a retenção no storage conforme o perfil operacional e atualiza o catálogo dinâmico da API SSOT.
 * **Topologia do Storage (Bucket Único Particionado):**
   Todos os artefatos são mantidos sob o prefixo `banca-artifacts/{app}/{channel}/`:
   - `{app}-{versao}-{target}.{ext}` e respectivo `.sha256`
@@ -355,21 +355,28 @@ O perfil Kollontai estabelece o contrato de renderização do rodapé nas 10 lí
 
 ---
 
-## 7. Catálogo Local de Descoberta (`~/src/catalog.json`)
+## 7. Configuração Declarativa (`.gost/profile.toml`) e Catálogo Dinâmico
 
-Todo repositório inicializado ou sincronizado pelo ferramental de governança registra seus metadados extraídos do `.gost/metadata.json` no índice central da estação de trabalho (`~/src/catalog.json`):
+Todo repositório declara seu perfil folha, versão imutável, linguagens e idiomas em `.gost/profile.toml` (SSOT local), enquanto seus metadados estruturais residem em `.gost/metadata.json` e são indexados dinamicamente pelo serviço de abastecimento via API:
+
+```toml
+# .gost/profile.toml
+url = "https://kollontai.2lp.in"
+version = "2.3.0"
+languages = ["rust"]
+locales = ["pt-br", "en"]
+```
 
 ```json
 {
+  "schema_version": "1.0.0",
   "slug": "<slug>",
   "title": "<title>",
   "tagline": "<tagline>",
   "summary": "<summary>",
   "tags": ["<tag1>", "<tag2>", "<tag3>"],
   "license": "<spdx>",
-  "site_type": "doc",
-  "primary_forge": "<primary_forge_url>",
-  "website": "<public_site_url>"
+  "site_type": "doc"
 }
 ```
 
@@ -441,5 +448,5 @@ A autoridade tática de homologação de toolchains, compiladores e convenções
 - **PHP:** `languages/php.md` — PHP 8.5+ canônico, compatibilidade reversa 8.2+ e `declare(strict_types=1);`.
 - **R:** `languages/r.md` — R 4.3+ e reprodutibilidade matemática absoluta.
 
-As especificações de linguagem possuem versionamento SemVer subordinado à norma tática e são publicadas sob `https://kollontai.2lp.in/2.2.0/languages/<lang>.md`.
+As especificações de linguagem possuem versionamento SemVer subordinado à norma tática e são publicadas sob `https://kollontai.2lp.in/2.3.0/languages/<lang>.md`.
 
