@@ -15,7 +15,7 @@ FAILED=0
 if grep -qF 'standard: "kollontai"' "$PROFILE" && \
    grep -qF 'tier: "tactical"' "$PROFILE" && \
    grep -qF 'standard: "gosplan"' "$PROFILE" && \
-   grep -qF 'base_url: "https://gosplan.2lp.in/1.0.0/"' "$PROFILE"; then
+   grep -qF 'base_url: "https://gosplan.2lp.in/1.1.0/"' "$PROFILE"; then
     echo "  [PASS] Frontmatter universal com herança de gosplan conforme"
 else
     echo "  [FAIL] Frontmatter universal ausente ou incorreto em profile.md"
@@ -30,20 +30,20 @@ else
     echo "  [PASS] Termos proibidos ausentes em profile.md e site/"
 fi
 
-# 2.1 Paridade de site/2.2.0/RULES.md com profile.md
-if ! cmp -s "$PROFILE" "$REPO_DIR/site/2.2.0/RULES.md"; then
-    echo "  [FAIL] site/2.2.0/RULES.md diverge de profile.md"
+# 2.1 Paridade de site/2.3.0/RULES.md com profile.md
+if ! cmp -s "$PROFILE" "$REPO_DIR/site/2.3.0/RULES.md"; then
+    echo "  [FAIL] site/2.3.0/RULES.md diverge de profile.md"
     FAILED=1
 else
-    echo "  [PASS] site/2.2.0/RULES.md sincronizado com profile.md"
+    echo "  [PASS] site/2.3.0/RULES.md sincronizado com profile.md"
 fi
 
-# 2.2 Paridade de site/2.2.0/RULES.toml com rules.toml
-if ! cmp -s "$RULES" "$REPO_DIR/site/2.2.0/RULES.toml"; then
-    echo "  [FAIL] site/2.2.0/RULES.toml diverge ou ausente em relacao a rules.toml"
+# 2.2 Paridade de site/2.3.0/RULES.toml com rules.toml
+if ! cmp -s "$RULES" "$REPO_DIR/site/2.3.0/RULES.toml"; then
+    echo "  [FAIL] site/2.3.0/RULES.toml diverge ou ausente em relacao a rules.toml"
     FAILED=1
 else
-    echo "  [PASS] site/2.2.0/RULES.toml sincronizado com rules.toml"
+    echo "  [PASS] site/2.3.0/RULES.toml sincronizado com rules.toml"
 fi
 
 # 2.3 Convenção de SemVer para canal dev (commit count desde última tag estável - #19)
@@ -93,6 +93,11 @@ for r_id, exp_name in expected_rules.items():
     assert act_name == exp_name, f"Nome incorreto em {r_id}: {act_name} != {exp_name}"
     assert "script" in r_data, f"Script ausente em {r_id}"
     assert "gost." in r_data["script"], f"Script deve chamar gost.* em {r_id}"
+    assert "https://kollontai.2lp.in/2.3.0/rules/" in r_data.get("docs_url", ""), f"docs_url deve apontar para 2.3.0 em {r_id}"
+
+for rid in ["KOLLONTAI-013", "KOLLONTAI-014"]:
+    assert ".gost/profile.toml" in rules[rid]["script"], f"{rid} deve ler .gost/profile.toml"
+    assert "GOSTVER" not in rules[rid]["script"], f"{rid} não deve usar GOSTVER legado"
 '; then
     echo "  [PASS] rules.toml validado com os 18 decretos de engenharia canônicos"
 else
@@ -171,7 +176,7 @@ assert not clean_path, "Mutante 4: nao deve alertar em registro canonico"
 echo "  [PASS] Mutante 4 (path dependency detectada e registry permitido) conforme"
 
 # Mutante 5: detecção de termo proibido em site/
-cat "$REPO_DIR/site/2.2.0/RULES.md" > "$TMP_MUT"
+cat "$REPO_DIR/site/2.3.0/RULES.md" > "$TMP_MUT"
 echo "soberania nacional" >> "$TMP_MUT"
 if grep -qi "soberan" "$TMP_MUT"; then
     echo "  [PASS] Mutante 5 (termo proibido em site/ detectado) conforme"

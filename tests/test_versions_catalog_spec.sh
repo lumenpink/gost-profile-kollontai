@@ -16,10 +16,10 @@ check_versions_catalog() {
         echo "  [FAIL] site/versions.json não encontrado"
         failed=1
     else
-        if grep -q '"latest": "2.2.0"' "$vjson" && grep -q '"standard": "kollontai"' "$vjson" && grep -q '"versions"' "$vjson" && grep -q '"2.1.0"' "$vjson" && grep -q '"2.2.0"' "$vjson"; then
+        if grep -q '"latest": "2.3.0"' "$vjson" && grep -q '"standard": "kollontai"' "$vjson" && grep -q '"versions"' "$vjson" && grep -q '"2.1.0"' "$vjson" && grep -q '"2.2.0"' "$vjson" && grep -q '"2.3.0"' "$vjson"; then
             true
         else
-            echo "  [FAIL] site/versions.json não declara latest 2.2.0, standard kollontai ou lista de versions com 2.1.0 e 2.2.0"
+            echo "  [FAIL] site/versions.json não declara latest 2.3.0, standard kollontai ou lista de versions com 2.1.0, 2.2.0 e 2.3.0"
             failed=1
         fi
     fi
@@ -39,6 +39,24 @@ check_versions_catalog() {
         echo "  [FAIL] Arquivos de 2.2.0 ausentes no subdiretório versionado"
         failed=1
     fi
+    if [ ! -f "$root/site/2.3.0/RULES.md" ] || [ ! -f "$root/site/2.3.0/RULES.toml" ] || [ ! -f "$root/site/2.3.0/UPGRADE.md" ]; then
+        echo "  [FAIL] Arquivos de 2.3.0 ausentes no subdiretório versionado"
+        failed=1
+    fi
+
+    if [ -f "$root/profile.md" ] && [ -f "$root/README.md" ] && [ -f "$root/site/index.html" ]; then
+        if ! python3 -c '
+import os, re
+root = "'"$root"'"
+unversioned = re.compile(r"https://(gost|gosplan|kollontai|lilya)\.2lp\.in(?:/profile\.md)?(?=[)\"\x27\s<]|$)")
+for rel in ["profile.md", "README.md", "site/index.html"]:
+    with open(os.path.join(root, rel), "r", encoding="utf-8") as f:
+        m = unversioned.findall(f.read())
+    assert not m, f"Links sem versão em {rel}: {m}"
+'; then
+            failed=1
+        fi
+    fi
 
     return $failed
 }
@@ -55,15 +73,18 @@ echo "=== [MUTATION] Verificando sensibilidade dos testes a mutações ==="
 TMP_DIR=$(mktemp -d)
 trap 'rm -rf "$TMP_DIR"' EXIT
 
-mkdir -p "$TMP_DIR/site/2.1.0" "$TMP_DIR/site/2.2.0"
+mkdir -p "$TMP_DIR/site/2.1.0" "$TMP_DIR/site/2.2.0" "$TMP_DIR/site/2.3.0"
 cp "$REPO_ROOT/site/versions.json" "$TMP_DIR/site/"
 cp "$REPO_ROOT/site/2.1.0/RULES.md" "$TMP_DIR/site/2.1.0/"
 cp "$REPO_ROOT/site/2.1.0/RULES.toml" "$TMP_DIR/site/2.1.0/"
 cp "$REPO_ROOT/site/2.2.0/RULES.md" "$TMP_DIR/site/2.2.0/"
 cp "$REPO_ROOT/site/2.2.0/RULES.toml" "$TMP_DIR/site/2.2.0/"
+cp "$REPO_ROOT/site/2.3.0/RULES.md" "$TMP_DIR/site/2.3.0/"
+cp "$REPO_ROOT/site/2.3.0/RULES.toml" "$TMP_DIR/site/2.3.0/"
+cp "$REPO_ROOT/site/2.3.0/UPGRADE.md" "$TMP_DIR/site/2.3.0/"
 
 # Mutante 1: Versão latest alterada
-sed -E 's/"latest": "2.2.0"/"latest": "9.9.9"/' "$TMP_DIR/site/versions.json" > "$TMP_DIR/site/versions_mut.json"
+sed -E 's/"latest": "2.3.0"/"latest": "9.9.9"/' "$TMP_DIR/site/versions.json" > "$TMP_DIR/site/versions_mut.json"
 mv "$TMP_DIR/site/versions_mut.json" "$TMP_DIR/site/versions.json"
 if check_versions_catalog "$TMP_DIR" >/dev/null 2>&1; then
     echo "  [FAIL] Mutante 1 (latest divergente) não foi capturado!"
