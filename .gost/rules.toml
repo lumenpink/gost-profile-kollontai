@@ -5,7 +5,7 @@
 name = "README-MAX-LINES"
 severity = "error"
 scope = "project"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-001"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-001"
 description = "README.md must have at most 50 lines of concise documentation"
 script = '''
 if not gost.file_exists("README.md") then
@@ -25,7 +25,7 @@ ERR_README_EXCEEDS_50_LINES = "README.md exceeds 50 lines (found {lines} lines).
 name = "BANNER-DIMENSIONS-AND-RATIO"
 severity = "error"
 scope = "project"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-002"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-002"
 description = "Product banner must adhere to canonical 1200x630 dimensions (1.91:1 ratio)"
 script = '''
 local candidates = {"assets/banner.png", "site/assets/banner.png", "banner.png"}
@@ -48,7 +48,7 @@ ERR_BANNER_DIMENSIONS_INVALID = "Product banner does not match 1200x630 dimensio
 name = "DDD-DOMAIN-PURITY"
 severity = "error"
 scope = "project"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-003"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-003"
 description = "Core domain logic in src/domain/ must not import I/O, network or database drivers"
 script = '''
 if not gost.is_dir("src/domain") then
@@ -72,7 +72,7 @@ ERR_DOMAIN_IMPURE_IMPORT = "Domain purity violation: file '{file}' imports exter
 name = "STATIC-ANALYSIS-ZERO-WARNINGS"
 severity = "error"
 scope = "ci"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-004"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-004"
 description = "CI workflow must enforce zero compiler/linter warnings (-D warnings or strict flags)"
 script = '''
 local ci = ".forgejo/workflows/ci.yml"
@@ -91,7 +91,7 @@ ERR_CI_ZERO_WARNINGS_NOT_ENFORCED = "CI workflow does not explicitly enforce zer
 name = "FORMAT-CHECK-DETERMINISTIC"
 severity = "error"
 scope = "ci"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-005"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-005"
 description = "CI workflow must verify deterministic code formatting (fmt --check)"
 script = '''
 local ci = ".forgejo/workflows/ci.yml"
@@ -110,7 +110,7 @@ ERR_CI_FORMAT_CHECK_NOT_ENFORCED = "CI workflow does not execute deterministic c
 name = "SITE-SECURITY-HEADERS"
 severity = "error"
 scope = "project"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-006"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-006"
 description = "Static site must include security headers in site/_headers"
 script = '''
 if not gost.is_dir("site") then
@@ -134,7 +134,7 @@ ERR_SECURITY_HEADERS_INCOMPLETE = "site/_headers must include X-Frame-Options an
 name = "COMPOSE-NON-ROOT-USER"
 severity = "error"
 scope = "project"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-007"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-007"
 description = "Compose specification must define unprivileged user '1000:1000'"
 script = '''
 local compose_files = {"compose.yaml", "docker-compose.yml"}
@@ -155,7 +155,7 @@ ERR_COMPOSE_NON_ROOT_MISSING = "Compose specification in '{file}' must declare u
 name = "COMPOSE-HEALTHCHECK-REQUIRED"
 severity = "error"
 scope = "project"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-008"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-008"
 description = "Compose specification must declare healthcheck probes"
 script = '''
 local compose_files = {"compose.yaml", "docker-compose.yml"}
@@ -176,7 +176,7 @@ ERR_COMPOSE_HEALTHCHECK_MISSING = "Compose specification in '{file}' must declar
 name = "DOCKERFILE-NON-ROOT-USER"
 severity = "error"
 scope = "project"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-009"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-009"
 description = "Dockerfile must declare non-root user (USER 1000:1000)"
 script = '''
 if gost.file_exists("Dockerfile") then
@@ -194,7 +194,7 @@ ERR_DOCKERFILE_NON_ROOT_MISSING = "Dockerfile must declare unprivileged user 'US
 name = "API-CONTRACT-OPENAPI"
 severity = "error"
 scope = "project"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-010"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-010"
 description = "API contract files must be valid OpenAPI 3.x specifications"
 script = '''
 if gost.file_exists("docs/openapi.yaml") then
@@ -223,7 +223,7 @@ ERR_OPENAPI_SPEC_INVALID = "API contract schema in '{file}' must declare OpenAPI
 name = "FORBIDDEN-TERMS"
 severity = "error"
 scope = "docs"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-011"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-011"
 description = "Documentation and markdown files must not contain prohibited terms"
 script = '''
 local files = gost.list_files("docs") or {}
@@ -244,7 +244,7 @@ ERR_FORBIDDEN_TERM_FOUND = "Forbidden term found in documentation file '{file}'"
 name = "SMOKE-TEST-SANITY-POST-BUILD"
 severity = "error"
 scope = "post-build"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-012"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-012"
 description = "Compiled binary artifacts must pass a basic smoke test without SIGSEGV or panic"
 script = '''
 local bin = gost.target_binary()
@@ -273,12 +273,12 @@ ERR_SMOKE_EXEC_FAILED = "Post-build smoke test failed: binary '{binary}' exited 
 name = "INTL-KEY-PARITY"
 severity = "error"
 scope = "project"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-013"
-description = "Internationalization dictionary key parity across declared languages in GOSTVER"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-013"
+description = "Internationalization dictionary key parity across declared locales in .gost/profile.toml"
 script = '''
-local gostver = gost.read_file("GOSTVER") or ""
-local langs = gostver:match("LANGUAGES%s*=%s*([%w,]+)")
-if not langs or langs == "" or langs == "ALL" then
+local prof = gost.read_file(".gost/profile.toml") or ""
+local langs = prof:match("locales%s*=%s*(%b[])") or prof:match("languages%s*=%s*(%b[])")
+if not langs or langs == "[]" then
     return true
 end
 return true
@@ -290,11 +290,11 @@ ERR_INTL_PARITY_MISMATCH = "Translation dictionaries do not share key parity for
 name = "RTL-LOGICAL-PROPERTIES-AUDIT"
 severity = "error"
 scope = "project"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-014"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-014"
 description = "CSS logical properties and dir=rtl must be used when RTL languages are declared"
 script = '''
-local gostver = gost.read_file("GOSTVER") or ""
-local langs = gostver:match("LANGUAGES%s*=%s*([%w,]+)")
+local prof = gost.read_file(".gost/profile.toml") or ""
+local langs = prof:match("locales%s*=%s*(%b[])") or prof:match("languages%s*=%s*(%b[])")
 if not langs then
     return true
 end
@@ -319,13 +319,13 @@ end
 return true
 '''
 [rules.KOLLONTAI-014.messages]
-ERR_RTL_SUPPORT_MISSING = "RTL language declared in GOSTVER but site lacks CSS logical properties or dir='rtl'"
+ERR_RTL_SUPPORT_MISSING = "RTL language declared in .gost/profile.toml but site lacks CSS logical properties or dir='rtl'"
 
 [rules.KOLLONTAI-015]
 name = "I18N-SITE-FALLBACK-ENGLISH"
 severity = "error"
 scope = "project"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-015"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-015"
 description = "Client router must adopt English (en) as default fallback when visitor browser language is unavailable"
 script = '''
 if not gost.is_dir("site") then
@@ -349,7 +349,7 @@ ERR_FALLBACK_NOT_ENGLISH = "Website router in '{file}' must configure English ('
 name = "FORBIDDEN-PATH-DEPENDENCIES"
 severity = "error"
 scope = "project"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-016"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-016"
 description = "Package manifests must not contain local filesystem path dependencies (path = '...')"
 script = '''
 local manifests = {"Cargo.toml", "package.json", "go.mod", "pyproject.toml"}
@@ -373,7 +373,7 @@ ERR_PATH_DEPENDENCY_FORBIDDEN = "Local filesystem path dependency detected in ma
 name = "LICENSING-MATRIX-COMPLIANCE"
 severity = "error"
 scope = "project"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-017"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-017"
 description = "Repositories must have an authorized root LICENSE (GPL-3.0 by default) and compliant modular satellites"
 script = '''
 local license_content = nil
@@ -433,7 +433,7 @@ ERR_SATELLITE_LICENSE_INVALID = "Modular satellite license '{file}' does not mat
 name = "GIT-HOOKS-MAESTRO-PARITY"
 severity = "error"
 scope = "project"
-docs_url = "https://kollontai.2lp.in/2.1.0/rules/KOLLONTAI-018"
+docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-018"
 description = "Git hooks must be installed and actively managed by the cccp maestro"
 script = '''
 -- If not a git repository (e.g. source tarball or CI container export), skip

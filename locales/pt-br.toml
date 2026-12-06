@@ -64,14 +64,14 @@ ERR_SMOKE_PANIC = "Falha no smoke test pós-compilação: binário '{binary}' en
 ERR_SMOKE_EXEC_FAILED = "Falha no smoke test pós-compilação: binário '{binary}' encerrou com status não-zero ({exit_code})"
 
 [rules.KOLLONTAI-013]
-description = "Paridade de chaves nos dicionários de internacionalização entre as línguas declaradas em GOSTVER"
+description = "Paridade de chaves nos dicionários de internacionalização entre as línguas declaradas em .gost/profile.toml"
 [rules.KOLLONTAI-013.messages]
 ERR_INTL_PARITY_MISMATCH = "Dicionários de tradução não compartilham paridade de chaves para as línguas declaradas"
 
 [rules.KOLLONTAI-014]
 description = "Propriedades lógicas CSS e atributo dir=rtl devem ser adotados quando idiomas RTL forem declarados"
 [rules.KOLLONTAI-014.messages]
-ERR_RTL_SUPPORT_MISSING = "Idioma RTL declarado no GOSTVER mas o site não adota propriedades lógicas CSS ou dir='rtl'"
+ERR_RTL_SUPPORT_MISSING = "Idioma RTL declarado em .gost/profile.toml mas o site não adota propriedades lógicas CSS ou dir='rtl'"
 
 [rules.KOLLONTAI-015]
 description = "O roteador do site deve adotar inglês (en) como fallback padrão quando o idioma do visitante não estiver disponível"

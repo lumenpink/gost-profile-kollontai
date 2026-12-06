@@ -5,20 +5,32 @@ e sincroniza os arquivos brutos profile.md e kollontai.md em site/.
 """
 
 import os
+import re
 import shutil
 import markdown
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC_MD = os.path.join(ROOT, "profile.md")
+RULES_TOML = os.path.join(ROOT, "rules.toml")
 SITE_DIR = os.path.join(ROOT, "site")
 OUT_HTML = os.path.join(SITE_DIR, "index.html")
 
+with open(SRC_MD, "r", encoding="utf-8") as f:
+    md_content = f.read()
+
+ver_match = re.search(r'^version:\s*"([^"]+)"', md_content, re.MULTILINE)
+PROFILE_VERSION = ver_match.group(1) if ver_match else "2.3.0"
+gosplan_match = re.search(r'base_url:\s*"([^"]+)"', md_content)
+GOSPLAN_BASE_URL = gosplan_match.group(1).rstrip("/") if gosplan_match else "https://gosplan.2lp.in/1.1.0"
+
 os.makedirs(SITE_DIR, exist_ok=True)
 
-# 1. Sincronizar especificação versionada
-v_dir = os.path.join(SITE_DIR, "2.1.0")
+# 1. Sincronizar especificação e regras versionadas (sem soltar arquivos na raiz de site/)
+v_dir = os.path.join(SITE_DIR, PROFILE_VERSION)
 os.makedirs(v_dir, exist_ok=True)
 shutil.copy2(SRC_MD, os.path.join(v_dir, "RULES.md"))
+if os.path.isfile(RULES_TOML):
+    shutil.copy2(RULES_TOML, os.path.join(v_dir, "RULES.toml"))
 
 # Sincronizar catálogo de linguagens táticas
 LANG_SRC = os.path.join(ROOT, "languages")
@@ -31,9 +43,6 @@ if os.path.isdir(LANG_SRC):
         if fname.endswith(".md"):
             shutil.copy2(os.path.join(LANG_SRC, fname), os.path.join(site_lang, fname))
             shutil.copy2(os.path.join(LANG_SRC, fname), os.path.join(site_v_lang, fname))
-
-with open(SRC_MD, "r", encoding="utf-8") as f:
-    md_content = f.read()
 
 # Configuração do compilador Markdown
 md = markdown.Markdown(extensions=[
@@ -59,7 +68,7 @@ html_template = f"""<!DOCTYPE html>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Perfil de Implementação Kollontai — GOST">
   <meta property="og:description" content="Especificação canônica de infraestrutura, CI/CD, testes e ferramentas do perfil Kollontai para o padrão GOST.">
-  <meta property="og:url" content="https://kollontai.2lp.in">
+  <meta property="og:url" content="https://kollontai.2lp.in/{PROFILE_VERSION}/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Perfil de Implementação Kollontai — GOST">
   <meta name="twitter:description" content="Especificação canônica de infraestrutura, CI/CD, testes e ferramentas do perfil Kollontai para o padrão GOST.">
@@ -355,22 +364,23 @@ html_template = f"""<!DOCTYPE html>
       <p class="subtitle">Especificação canônica de infraestrutura, engenharia e ferramentas para repositórios GOST.</p>
       
       <div class="badges">
-        <span class="badge badge-accent">Perfil: kollontai</span>
-        <span class="badge">Norma Base: GOST v2.0.0</span>
+        <span class="badge badge-accent">Perfil: kollontai {PROFILE_VERSION}</span>
+        <span class="badge">Norma Base: GOST 3.1.0</span>
         <span class="badge">Status: Ativo / Produção</span>
-        <a class="badge" href="https://gost.2lp.in" target="_blank" rel="noopener">Norma Central: gost.2lp.in ↗</a>
+        <a class="badge" href="{GOSPLAN_BASE_URL}/RULES.md" target="_blank" rel="noopener">Norma Estratégica: GOSPLAN ↗</a>
       </div>
 
       <div class="raw-box">
-        <div class="raw-box-title">URL Canônica do Perfil (Agnóstica de Forja Git)</div>
-        <div class="raw-url">https://kollontai.2lp.in/profile.md</div>
+        <div class="raw-box-title">URL Versionada do Perfil (SSOT em .gost/profile.toml)</div>
+        <div class="raw-url">https://kollontai.2lp.in/{PROFILE_VERSION}/RULES.md</div>
       </div>
 
       <div class="quick-links">
-        <a class="btn" href="profile.md" download>📥 Baixar profile.md</a>
-        <a class="btn" href="kollontai.md">📄 Ver kollontai.md (Raw)</a>
-        <a class="btn" href="https://codeberg.org/lumenpink/gost-profile-kollontai" target="_blank" rel="noopener">🦊 Forja (Codeberg)</a>
-        <a class="btn" href="https://gost.2lp.in" target="_blank" rel="noopener">📜 Norma GOST</a>
+        <a class="btn" href="{PROFILE_VERSION}/RULES.md" download>📥 Baixar {PROFILE_VERSION}/RULES.md</a>
+        <a class="btn" href="{PROFILE_VERSION}/RULES.toml">⚙️ Ver {PROFILE_VERSION}/RULES.toml</a>
+        <a class="btn" href="{PROFILE_VERSION}/UPGRADE.md">⬆️ Ver UPGRADE.md</a>
+        <a class="btn" href="https://gambi.2lp.in/lumen/gost-profile-kollontai" target="_blank" rel="noopener">🦊 Forja (Gambi)</a>
+        <a class="btn" href="https://gost.2lp.in/3.1.0/RULES.md" target="_blank" rel="noopener">📜 GOST 3.1.0</a>
       </div>
     </header>
 
@@ -381,7 +391,7 @@ html_template = f"""<!DOCTYPE html>
     <footer class="site-footer">
       <div class="footer-canonical">
         <div class="footer-line footer-line-metadata">
-          Perfil de Implementação Kollontai • GOST v2.0.0 • <a href="LICENSE" target="_blank" rel="noopener">CC-BY-SA-4.0</a>
+          Perfil Kollontai {PROFILE_VERSION} • GOST 3.1.0 • <a href="https://kollontai.2lp.in/{PROFILE_VERSION}/RULES.md" target="_blank" rel="noopener">CC-BY-SA-4.0</a>
         </div>
       </div>
     </footer>

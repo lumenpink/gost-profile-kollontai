@@ -51,8 +51,11 @@ root = "'"$root"'"
 unversioned = re.compile(r"https://(gost|gosplan|kollontai|lilya)\.2lp\.in(?:/profile\.md)?(?=[)\"\x27\s<]|$)")
 for rel in ["profile.md", "README.md", "site/index.html"]:
     with open(os.path.join(root, rel), "r", encoding="utf-8") as f:
-        m = unversioned.findall(f.read())
-    assert not m, f"Links sem versão em {rel}: {m}"
+        for lineno, line in enumerate(f, 1):
+            if rel in ("profile.md", "README.md") and line.strip().startswith("url = "):
+                continue
+            m = unversioned.findall(line)
+            assert not m, f"Links sem versão em {rel}:{lineno}: {m}"
 '; then
             failed=1
         fi

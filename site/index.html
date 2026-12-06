@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Perfil de Implementação Kollontai — GOST">
   <meta property="og:description" content="Especificação canônica de infraestrutura, CI/CD, testes e ferramentas do perfil Kollontai para o padrão GOST.">
-  <meta property="og:url" content="https://kollontai.2lp.in">
+  <meta property="og:url" content="https://kollontai.2lp.in/2.3.0/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Perfil de Implementação Kollontai — GOST">
   <meta name="twitter:description" content="Especificação canônica de infraestrutura, CI/CD, testes e ferramentas do perfil Kollontai para o padrão GOST.">
@@ -306,22 +306,23 @@
       <p class="subtitle">Especificação canônica de infraestrutura, engenharia e ferramentas para repositórios GOST.</p>
       
       <div class="badges">
-        <span class="badge badge-accent">Perfil: kollontai</span>
-        <span class="badge">Norma Base: GOST v2.0.0</span>
+        <span class="badge badge-accent">Perfil: kollontai 2.3.0</span>
+        <span class="badge">Norma Base: GOST 3.1.0</span>
         <span class="badge">Status: Ativo / Produção</span>
-        <a class="badge" href="https://gost.2lp.in" target="_blank" rel="noopener">Norma Central: gost.2lp.in ↗</a>
+        <a class="badge" href="https://gosplan.2lp.in/1.1.0/RULES.md" target="_blank" rel="noopener">Norma Estratégica: GOSPLAN ↗</a>
       </div>
 
       <div class="raw-box">
-        <div class="raw-box-title">URL Canônica do Perfil (Agnóstica de Forja Git)</div>
-        <div class="raw-url">https://kollontai.2lp.in/profile.md</div>
+        <div class="raw-box-title">URL Versionada do Perfil (SSOT em .gost/profile.toml)</div>
+        <div class="raw-url">https://kollontai.2lp.in/2.3.0/RULES.md</div>
       </div>
 
       <div class="quick-links">
-        <a class="btn" href="profile.md" download>📥 Baixar profile.md</a>
-        <a class="btn" href="kollontai.md">📄 Ver kollontai.md (Raw)</a>
-        <a class="btn" href="https://codeberg.org/lumenpink/gost-profile-kollontai" target="_blank" rel="noopener">🦊 Forja (Codeberg)</a>
-        <a class="btn" href="https://gost.2lp.in" target="_blank" rel="noopener">📜 Norma GOST</a>
+        <a class="btn" href="2.3.0/RULES.md" download>📥 Baixar 2.3.0/RULES.md</a>
+        <a class="btn" href="2.3.0/RULES.toml">⚙️ Ver 2.3.0/RULES.toml</a>
+        <a class="btn" href="2.3.0/UPGRADE.md">⬆️ Ver UPGRADE.md</a>
+        <a class="btn" href="https://gambi.2lp.in/lumen/gost-profile-kollontai" target="_blank" rel="noopener">🦊 Forja (Gambi)</a>
+        <a class="btn" href="https://gost.2lp.in/3.1.0/RULES.md" target="_blank" rel="noopener">📜 GOST 3.1.0</a>
       </div>
     </header>
 
@@ -329,15 +330,15 @@
 <hr />
 <p>standard: "kollontai"<br />
 tier: "tactical"<br />
-version: "2.1.0"<br />
+version: "2.3.0"<br />
 locale: "pt-br"<br />
 authority: "Standards Committee"<br />
-published_at: "2026-11-08"<br />
+published_at: "2026-12-06"<br />
 inherits_from:<br />
   standard: "gosplan"<br />
   tier: "strategic"<br />
-  version: "1.0.0"<br />
-  base_url: "https://gosplan.2lp.in/1.0.0/"</p>
+  version: "1.1.0"<br />
+  base_url: "https://gosplan.2lp.in/1.1.0/"</p>
 <hr />
 <h1 id="perfil-de-implementacao-gost-kollontai">Perfil de Implementação GOST: Kollontai</h1>
 <blockquote>
@@ -565,7 +566,7 @@ Ele é agnóstico a domínios pessoais e identidades individuais, servindo como 
 <ol>
 <li><strong>Unidirecionalidade Local (<code>Zero Dual Push</code>):</strong> O ambiente local mantém o remote <code>origin</code> apontando exclusivamente para a forja primária definida no perfil final. A replicação de código para espelhos externos (Codeberg, GitHub) é responsabilidade exclusiva do <em>Push Mirror</em> automático da forja primária (<code>sync_on_commit: true</code>).</li>
 <li><strong>Sinalização de Espelhos e Paridade de Metadados:</strong><br />
-   - O comando <code>cccp gost sync</code> mantém <code>description</code> (extraído de <code>summary</code>), <code>website</code> e <code>topics</code> (extraídos de <code>tags</code> no <code>.gost/metadata.json</code>) idênticos entre a forja primária e os espelhos.<br />
+   - O Controlador de Fronteira mantém <code>description</code> (extraído de <code>summary</code>), <code>website</code> e <code>topics</code> (extraídos de <code>tags</code> no <code>.gost/metadata.json</code>) idênticos entre a forja primária e os espelhos.<br />
    - Nos espelhos secundários, a descrição recebe automaticamente o prefixo canônico:<br />
 <code>[MIRROR / BACKUP] {summary} — Repositório canônico: {primary_forge_url}</code></li>
 <li><strong>Configuração Obrigatória de Remotes para Ingestão de PRs:</strong><br />
@@ -590,7 +591,7 @@ Ele é agnóstico a domínios pessoais e identidades individuais, servindo como 
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Stack (<code>GOST_LANGUAGES</code>)</th>
+<th style="text-align: left;">Stack (<code>.gost/profile.toml</code>)</th>
 <th style="text-align: left;">Versão Canônica / Runtime</th>
 <th style="text-align: left;">Runner de Testes &amp; Cobertura (≥90%)</th>
 <th style="text-align: left;">Mutação (Fase 7)</th>
@@ -600,7 +601,7 @@ Ele é agnóstico a domínios pessoais e identidades individuais, servindo como 
 <tbody>
 <tr>
 <td style="text-align: left;"><strong><code>rust</code></strong></td>
-<td style="text-align: left;"><code>rustc &gt;= 1.99.0</code> (<code>edition = "2024"</code>, target estático <code>musl</code>)</td>
+<td style="text-align: left;"><code>rustc &gt;= 1.100.0</code> (<code>edition = "2024"</code>, target estático <code>musl</code>)</td>
 <td style="text-align: left;"><code>cargo test</code> + <code>cargo-llvm-cov</code></td>
 <td style="text-align: left;"><code>cargo-mutants</code> (<code>--in-diff</code>)</td>
 <td style="text-align: left;"><code>clippy</code> + <code>rustfmt</code> + <code>cargo-audit</code></td>
@@ -720,7 +721,7 @@ Ele é agnóstico a domínios pessoais e identidades individuais, servindo como 
 <h3 id="44-topologia-de-armazenamento-e-distribuicao-desacoplada">4.4 Topologia de Armazenamento e Distribuição Desacoplada</h3>
 <p>A esteira de publicação opera sob o modelo <strong>Produtor–Curador Desacoplado</strong>:<br />
 * <strong>Produtor (Repositório do Software):</strong> Compila o código na esteira, calcula os hashes de integridade (SHA-256), envia os artefatos diretamente para o storage de distribuição, atualiza a cópia de alias e despacha um evento de notificação via API (<code>repository_dispatch</code>).<br />
-* <strong>Curador (Repositório Central da Banca):</strong> Ouve os eventos via esteira (<code>repository_dispatch</code>), executa auditoria estrita de existência e integridade dos arquivos novos e do histórico ativo, gerencia a retenção no storage conforme o perfil operacional (Lilya), atualiza o catálogo (<code>catalog.json</code>) e realiza o deploy.<br />
+* <strong>Curador (Repositório Central / Catálogo Dinâmico):</strong> Ouve os eventos via webhook/esteira (<code>repository_dispatch</code>), executa auditoria estrita de existência e integridade dos arquivos novos e do histórico ativo, gerencia a retenção no storage conforme o perfil operacional e atualiza o catálogo dinâmico da API SSOT.<br />
 * <strong>Topologia do Storage (Bucket Único Particionado):</strong><br />
   Todos os artefatos são mantidos sob o prefixo <code>banca-artifacts/{app}/{channel}/</code>:<br />
   - <code>{app}-{versao}-{target}.{ext}</code> e respectivo <code>.sha256</code><br />
@@ -847,18 +848,23 @@ jobs:
 &lt;/footer&gt;
 </code></pre>
 <hr />
-<h2 id="7-catalogo-local-de-descoberta-srccatalogjson">7. Catálogo Local de Descoberta (<code>~/src/catalog.json</code>)</h2>
-<p>Todo repositório inicializado ou sincronizado pelo ferramental de governança registra seus metadados extraídos do <code>.gost/metadata.json</code> no índice central da estação de trabalho (<code>~/src/catalog.json</code>):</p>
+<h2 id="7-configuracao-declarativa-gostprofiletoml-e-catalogo-dinamico">7. Configuração Declarativa (<code>.gost/profile.toml</code>) e Catálogo Dinâmico</h2>
+<p>Todo repositório declara seu perfil folha, versão imutável, linguagens e idiomas em <code>.gost/profile.toml</code> (SSOT local), enquanto seus metadados estruturais residem em <code>.gost/metadata.json</code> e são indexados dinamicamente pelo serviço de abastecimento via API:</p>
+<pre><code class="language-toml"># .gost/profile.toml
+url = &quot;https://kollontai.2lp.in&quot;
+version = &quot;2.3.0&quot;
+languages = [&quot;rust&quot;]
+locales = [&quot;pt-br&quot;, &quot;en&quot;]
+</code></pre>
 <pre><code class="language-json">{
+  &quot;schema_version&quot;: &quot;1.0.0&quot;,
   &quot;slug&quot;: &quot;&lt;slug&gt;&quot;,
   &quot;title&quot;: &quot;&lt;title&gt;&quot;,
   &quot;tagline&quot;: &quot;&lt;tagline&gt;&quot;,
   &quot;summary&quot;: &quot;&lt;summary&gt;&quot;,
   &quot;tags&quot;: [&quot;&lt;tag1&gt;&quot;, &quot;&lt;tag2&gt;&quot;, &quot;&lt;tag3&gt;&quot;],
   &quot;license&quot;: &quot;&lt;spdx&gt;&quot;,
-  &quot;site_type&quot;: &quot;doc&quot;,
-  &quot;primary_forge&quot;: &quot;&lt;primary_forge_url&gt;&quot;,
-  &quot;website&quot;: &quot;&lt;public_site_url&gt;&quot;
+  &quot;site_type&quot;: &quot;doc&quot;
 }
 </code></pre>
 <hr />
@@ -1011,7 +1017,7 @@ jobs:
 <h2 id="11-especificacoes-tecnicas-taticas-de-linguagens-languages">11. Especificações Técnicas Táticas de Linguagens (<code>languages/</code>)</h2>
 <p>A autoridade tática de homologação de toolchains, compiladores e convenções de código é exercida pelo perfil Kollontai. As especificações por stack técnica residem no diretório canônico <code>languages/</code>:</p>
 <ul>
-<li><strong>Rust:</strong> <code>languages/rust.md</code> — Edição 2024, <code>rustc &gt;= 1.99.0</code>, compilação estática musl, pureza de domínio e arquitetura Hexagonal.</li>
+<li><strong>Rust:</strong> <code>languages/rust.md</code> — Edição 2024, <code>rustc &gt;= 1.100.0</code>, compilação estática musl, pureza de domínio e arquitetura Hexagonal.</li>
 <li><strong>JavaScript &amp; TypeScript:</strong> <code>languages/javascript.md</code> — Node.js 24 LTS, TypeScript 5.8+, neutralidade WinterCG e ESM nativo.</li>
 <li><strong>POSIX Shell &amp; Bash:</strong> <code>languages/shell.md</code> — Portabilidade <code>/bin/sh</code> prioritária e Bash 5.2+ para recursos avançados.</li>
 <li><strong>Python:</strong> <code>languages/python.md</code> — Python 3.12+, <code>mypy --strict</code>, linters modernos (<code>ruff</code>) e imutabilidade.</li>
@@ -1019,13 +1025,13 @@ jobs:
 <li><strong>PHP:</strong> <code>languages/php.md</code> — PHP 8.5+ canônico, compatibilidade reversa 8.2+ e <code>declare(strict_types=1);</code>.</li>
 <li><strong>R:</strong> <code>languages/r.md</code> — R 4.3+ e reprodutibilidade matemática absoluta.</li>
 </ul>
-<p>As especificações de linguagem possuem versionamento SemVer subordinado à norma tática e são publicadas sob <code>https://kollontai.2lp.in/2.1.0/languages/&lt;lang&gt;.md</code>.</p>
+<p>As especificações de linguagem possuem versionamento SemVer subordinado à norma tática e são publicadas sob <code>https://kollontai.2lp.in/2.3.0/languages/&lt;lang&gt;.md</code>.</p>
     </article>
 
     <footer class="site-footer">
       <div class="footer-canonical">
         <div class="footer-line footer-line-metadata">
-          Perfil de Implementação Kollontai • GOST v2.0.0 • <a href="LICENSE" target="_blank" rel="noopener">CC-BY-SA-4.0</a>
+          Perfil Kollontai 2.3.0 • GOST 3.1.0 • <a href="https://kollontai.2lp.in/2.3.0/RULES.md" target="_blank" rel="noopener">CC-BY-SA-4.0</a>
         </div>
       </div>
     </footer>
