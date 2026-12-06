@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Features
+- **docs:** migrar specs efemeras de `docs/` para a forja e purgar diretorio conforme `GOSPLAN-005` (closes #32)
 - **profile:** elevar Kollontai para `2.3.0` herdando GOSPLAN `1.1.0`, migrar `KOLLONTAI-013`/`014` para `.gost/profile.toml` e publicar `site/2.3.0/` (closes #31)
 
 ### Fixes
