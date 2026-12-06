@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Features
+- **profile:** elevar Kollontai para `2.3.0` herdando GOSPLAN `1.1.0`, migrar `KOLLONTAI-013`/`014` para `.gost/profile.toml` e publicar `site/2.3.0/` (closes #31)
+
 ### Fixes
 - **ci:** delegar deploy do site ao Kombinat via Generic Packages (`cccp package upload site`) (closes #29)
 - **rules:** dispensar checagem de hooks do maestro em esteiras de ci na regra KOLLONTAI-018 (closes #28)
