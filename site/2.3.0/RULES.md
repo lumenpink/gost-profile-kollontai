@@ -233,56 +233,56 @@ A publicação e o consumo de artefatos de distribuição respeitam os canais ca
 
 ---
 
-## 5. Esteira de CI/CD Hermética (`.forgejo/workflows/ci.yml`)
+## 5. Esteiras de CI/CD: Checks Fora, Publica em Casa
 
-Em conformidade com a Seção 10 da norma GOST, todo repositório Kollontai possui um único arquivo `.forgejo/workflows/ci.yml` executando em containers locais pré-provisionados (sem downloads externos em runtime), dividido nas filas canônicas:
+Em conformidade com a Seção 10 da norma GOST (§10.1 e §10.2), a esteira canônica Kollontai divide-se em **dois caminhos de responsabilidades disjuntas**: um **arquivo de checks** no espelho (`.github/workflows/ci.yml`) e a **publicação executada pelos serviços de casa**. Não existe arquivo de workflow de publish: o workflow `.forgejo/workflows` de publicação está **aposentado**, e nenhum passo de publicação roda em CI externa.
+
+### 5.1 Arquivo Canônico de Checks (`.github/workflows/ci.yml`)
+
+Um único arquivo por repositório, **somente de checks**, executado no espelho (GitHub Actions):
+
+* **Somente a fila `test`** (Quality Gate): formatação determinística (`fmt --check`), análise estática com zero warnings e a suíte de testes com o portão de cobertura. Sem passo de publicação, sem segredos e sem escrita em registro interno.
+* **Guarda contra disparo duplicado (obrigatória):** todo job declara `if: github.server_url == 'https://github.com'`. A Forgejo também lê `.github/workflows` pelo *fallback*; sem a guarda, o mesmo arquivo dispararia duas vezes, uma em cada forja.
+* **Hermeticidade:** proibido baixar ou instalar em runtime (nada de `apt-get`, `pip install`, `cargo install`, `wget` ou `curl` de ferramenta). Toda ferramenta está pré-instalada na imagem do runner — família **`gost-ci`**, servida pelo **GHCR** (GOST §10.7). Ferramenta que falta se resolve na imagem, nunca com passo de instalação no workflow.
+* **Leitura anônima:** os checks leem os pacotes públicos do registro da casa **sem token** — pacote público não exige segredo para ser lido por uma esteira de checks (GOST §10.7).
+* **Isolamento da Quarentena (`inbox/*`):** em branches `refs/heads/inbox/*`, apenas os checks são executados, em modo desprivilegiado (sem acesso a segredos de qualquer natureza).
 
 ```yaml
-name: "Gosplan Hermetic Pipeline"
+name: "CI (checks)"
 
 on:
   push:
-    branches: [main, "v*", "release/v*", "epic/*"]
+    branches: [main]
+    tags: ['v*']
   pull_request:
 
 jobs:
   test:
     name: "Quality Gate (Lint, Tests, Coverage >= 90%, Audit)"
-    runs-on: local-hermetic
+    # Guarda: se a Forgejo ler este arquivo pelo fallback, o job é pulado.
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
     steps:
       - name: "Checkout Code"
         uses: actions/checkout@v4
       - name: "Execute GOST Compliance & Test Suite"
         run: |
-          cccp gost check
+          cccp check
           cccp test --coverage-min 90
-
-  release:
-    name: "Build Static Artifacts & Publish to Banca"
-    runs-on: local-hermetic
-    needs: [test]
-    if: github.ref == 'refs/heads/main'
-    steps:
-      - name: "Checkout Code"
-        uses: actions/checkout@v4
-      - name: "Compile & Dispatch to R2 / Banca"
-        run: cccp ci publish-artifacts
-
-  deploy:
-    name: "Deploy Documentation Site & Containers"
-    runs-on: local-hermetic
-    needs: [test]
-    if: github.ref == 'refs/heads/main'
-    steps:
-      - name: "Checkout Code"
-        uses: actions/checkout@v4
-      - name: "Deploy Static Showcase & Orphan Pages"
-        run: cccp ci deploy-site
 ```
 
-* **Isolamento da Quarentena (`inbox/*`):** Para branches `refs/heads/inbox/*`, apenas o job `test` é executado em modo desprivilegiado (sem acesso a secrets de deploy ou chaves da Banca).
+### 5.2 Publicação em Casa (Serviços, não Workflow)
 
-### 5.1 Contrato de Notificação via API (`repository_dispatch`)
+A publicação é **ato dos serviços de casa**, nunca job de workflow (GOST §10.1):
+
+* **Canal `dev`:** checks verdes no espelho disparam o webhook de conclusão; o **Gossnab** — o serviço de porta pública da fábrica — valida repositório e SHA e despacha; o **Kombinat** publica a versão `dev` a partir do **mesmo commit testado** (em crates, `cargo publish --no-verify` no registro da casa). Webhook perdido não trava o fluxo: webhook gerencia o estado, *polling* só reconcilia.
+* **Canal estável:** somente via tag, pelo rito de release do Maestro (`cccp release`): auditoria pré-tag, CHANGELOG consolidado, `VERSION` limpo e coincidente com a tag. Crates estáveis publicam no crates.io somente a partir de tag (GOST §10.6).
+* **Artefatos compilados:** camada própria (GOST §10.8), com o workflow canônico descrito na §5.5 deste perfil — compilação na CI externa junto dos checks, release no GitHub e redistribuição pelo Kombinat.
+* **Imagens de contêiner:** publicam **direto no GHCR**; os destinos de casa apenas **puxam** a imagem pronta no deploy — não há registro local de imagens nem construção de imagem nos destinos.
+* **Nenhuma credencial de escrita de casa reside em CI externa:** o espelho só verifica; quem escreve em registros e destinos é o ecossistema de casa.
+
+
+### 5.3 Contrato de Notificação via API (`repository_dispatch`)
 O repositório produtor do software notifica a esteira central da Banca via chamada HTTP:
 `POST /api/v1/repos/{owner}/banca/dispatches` com `event_type: "release-published"`.
 
@@ -311,7 +311,7 @@ O repositório produtor do software notifica a esteira central da Banca via cham
 }
 ```
 
-### 5.2 Idempotência na Publicação e Pre-Delete de Aliases Mutáveis
+### 5.4 Idempotência na Publicação e Pre-Delete de Aliases Mutáveis
 Para forjas de pacotes que rejeitam sobrescrita direta de arquivos com o mesmo nome sob uma versão (como os Generic Packages do Forgejo, gerando erros `HTTP 409 Conflict`), a esteira de CI/CD **DEVE** garantir idempotência:
 * Antes de executar o envio (`PUT`) para aliases mutáveis (`latest-dev`, `${BASE_VERSION}-dev`, `latest`), a esteira deve executar uma limpeza prévia com deleção idempotente (`curl -s -X DELETE ... || true`).
 * Essa prática previne falhas espúrias de publicação e assegura que a forja atualize o ponteiro do alias sem interrupções.
