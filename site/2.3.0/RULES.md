@@ -413,26 +413,52 @@ Todo artefato executável gerado no perfil Kollontai está sujeito a validação
 
 O catálogo tático do perfil Kollontai estabelece parâmetros objetivos de engenharia e conformidade técnica para todos os projetos subordinados:
 
-| ID | Nome Canônico | Escopo | Descrição Sumária |
+| ID | Nome Canônico | Escopo | Severidade | Descrição Sumária |
+| :--- | :--- | :--- | :--- | :--- |
+| **KOLLONTAI-001** | `README-MAX-LINES` | `project` | `warn` | Teto rigoroso de 50 linhas para o arquivo `README.md`. |
+| **KOLLONTAI-002** | `BANNER-DIMENSIONS-AND-RATIO` | `project` | `warn` | Banner institucional exatamente em 1200x630 (proporção 1.91:1) com safe zone. |
+| **KOLLONTAI-003** | `DDD-DOMAIN-PURITY` | `project` | `error` | Pureza de domínio: `src/domain/` com zero I/O, rede ou dependências de frameworks. |
+| **KOLLONTAI-004** | `STATIC-ANALYSIS-ZERO-WARNINGS` | `ci` | `error` | Linters e análise estática executando com zero advertências (`-D warnings` ou `--strict`). |
+| **KOLLONTAI-005** | `FORMAT-CHECK-DETERMINISTIC` | `ci` | `warn` | Verificação determinística de formatação de código (`fmt --check`) na esteira. |
+| **KOLLONTAI-006** | `SITE-SECURITY-HEADERS` | `project` | `error` | Cabeçalhos de segurança HTTP em `site/_headers` (anti-sniffing e anti-framing). |
+| **KOLLONTAI-007** | `COMPOSE-NON-ROOT-USER` | `project` | `error` | Usuário desprivilegiado `user: "1000:1000"` obrigatório em manifestos compose. |
+| **KOLLONTAI-008** | `COMPOSE-HEALTHCHECK-REQUIRED` | `project` | `error` | Sonda de integridade ativa (`healthcheck:`) obrigatória em manifestos compose. |
+| **KOLLONTAI-009** | `DOCKERFILE-NON-ROOT-USER` | `project` | `error` | Usuário desprivilegiado `USER 1000:1000` obrigatório em Dockerfiles. |
+| **KOLLONTAI-010** | `API-CONTRACT-OPENAPI` | `project` | `error` | Contratos de API em `docs/openapi.yaml` ou `docs/external/` em padrão OpenAPI 3.x. |
+| **KOLLONTAI-011** | `FORBIDDEN-TERMS` | `docs` | `warn` | Tabela curada de termos proibidos (sem etiqueta imperialista na norma). |
+| **KOLLONTAI-012** | `SMOKE-TEST-SANITY-POST-BUILD` | `post-build` | `error` | Smoke test pós-compilação atestando ausência de SIGSEGV (139) e panics. |
+| **KOLLONTAI-013** | `INTL-KEY-PARITY` | `project` | `error` | Paridade genérica de chaves entre dicionários das línguas listadas em `LANGUAGES`. |
+| **KOLLONTAI-014** | `RTL-LOGICAL-PROPERTIES-AUDIT` | `project` | `warn` | Auditoria de propriedades lógicas CSS e atributo `dir="rtl"` para idiomas RTL. |
+| **KOLLONTAI-015** | `I18N-SITE-FALLBACK-ENGLISH` | `project` | `warn` | Roteador cliente do site adota inglês (`en`) como fallback na ausência do idioma do visitante. |
+| **KOLLONTAI-016** | `FORBIDDEN-PATH-DEPENDENCIES` | `project` | `error` | Proibição de dependências locais via caminho (path = "...") em manifestos de pacotes. |
+| **KOLLONTAI-017** | `LICENSING-MATRIX-COMPLIANCE` | `project` | `error` | Conformidade da matriz de licenciamento (GPL-3.0 padrão em software e satélites modulares). |
+| **KOLLONTAI-018** | `GIT-HOOKS-MAESTRO-PARITY` | `project` | `error` | Hooks essenciais do Git instalados e ativamente gerenciados pelo maestro `cccp`. |
+
+### 10.1 Severidades em Camadas do Catálogo
+
+As severidades do catálogo aplicam a diretriz em camadas da GOST (§17): `error` é reservado ao estrutural — (a) integridade do ciclo DD-TDD e da rastreabilidade, (b) anatomia mínima e metadados canônicos, (c) segurança, (d) contrato com outra camada ou consumidor. Não atendendo a nenhum desses critérios, a regra é `warn`, com bloqueio **somente em auditoria periódica** (escopos `git-history` e `post-build`), nunca como portão de todo commit. **Toda** regra do catálogo tem severidade declarada. Reclassificação registrada (antes: todas constavam como `error`):
+
+| ID | Antes | Depois | Justificativa de camada |
 | :--- | :--- | :--- | :--- |
-| **KOLLONTAI-001** | `README-MAX-LINES` | `project` | Teto rigoroso de 50 linhas para o arquivo `README.md`. |
-| **KOLLONTAI-002** | `BANNER-DIMENSIONS-AND-RATIO` | `project` | Banner institucional exatamente em 1200x630 (proporção 1.91:1) com safe zone. |
-| **KOLLONTAI-003** | `DDD-DOMAIN-PURITY` | `project` | Pureza de domínio: `src/domain/` com zero I/O, rede ou dependências de frameworks. |
-| **KOLLONTAI-004** | `STATIC-ANALYSIS-ZERO-WARNINGS` | `ci` | Linters e análise estática executando com zero advertências (`-D warnings` ou `--strict`). |
-| **KOLLONTAI-005** | `FORMAT-CHECK-DETERMINISTIC` | `ci` | Verificação determinística de formatação de código (`fmt --check`) na esteira. |
-| **KOLLONTAI-006** | `SITE-SECURITY-HEADERS` | `project` | Cabeçalhos de segurança HTTP em `site/_headers` (anti-sniffing e anti-framing). |
-| **KOLLONTAI-007** | `COMPOSE-NON-ROOT-USER` | `project` | Usuário desprivilegiado `user: "1000:1000"` obrigatório em manifestos compose. |
-| **KOLLONTAI-008** | `COMPOSE-HEALTHCHECK-REQUIRED` | `project` | Sonda de integridade ativa (`healthcheck:`) obrigatória em manifestos compose. |
-| **KOLLONTAI-009** | `DOCKERFILE-NON-ROOT-USER` | `project` | Usuário desprivilegiado `USER 1000:1000` obrigatório em Dockerfiles. |
-| **KOLLONTAI-010** | `API-CONTRACT-OPENAPI` | `project` | Contratos de API em `docs/openapi.yaml` ou `docs/external/` em padrão OpenAPI 3.x. |
-| **KOLLONTAI-011** | `FORBIDDEN-TERMS` | `docs` | Tabela curada de termos proibidos (sem etiqueta imperialista na norma). |
-| **KOLLONTAI-012** | `SMOKE-TEST-SANITY-POST-BUILD` | `post-build` | Smoke test pós-compilação atestando ausência de SIGSEGV (139) e panics. |
-| **KOLLONTAI-013** | `INTL-KEY-PARITY` | `project` | Paridade genérica de chaves entre dicionários das línguas listadas em `LANGUAGES`. |
-| **KOLLONTAI-014** | `RTL-LOGICAL-PROPERTIES-AUDIT` | `project` | Auditoria de propriedades lógicas CSS e atributo `dir="rtl"` para idiomas RTL. |
-| **KOLLONTAI-015** | `I18N-SITE-FALLBACK-ENGLISH` | `project` | Roteador cliente do site adota inglês (`en`) como fallback na ausência do idioma do visitante. |
-| **KOLLONTAI-016** | `FORBIDDEN-PATH-DEPENDENCIES` | `project` | Proibição de dependências locais via caminho (path = "...") em manifestos de pacotes. |
-| **KOLLONTAI-017** | `LICENSING-MATRIX-COMPLIANCE` | `project` | Conformidade da matriz de licenciamento (GPL-3.0 padrão em software e satélites modulares). |
-| **KOLLONTAI-018** | `GIT-HOOKS-MAESTRO-PARITY` | `project` | Hooks essenciais do Git instalados e ativamente gerenciados pelo maestro `cccp`. |
+| **KOLLONTAI-001** | `error` | **`warn`** | Forma documental: o teto de linhas do README é apresentação; a existência do README é anatomia, a sua extensão, não. |
+| **KOLLONTAI-002** | `error` | **`warn`** | Forma e apresentação: dimensões do banner são ativo visual; não quebram ciclo, segurança nem contrato. |
+| **KOLLONTAI-003** | `error` | `error` | (d) Pureza de domínio (GOST-27) é o contrato arquitetural que os adaptadores consomem. |
+| **KOLLONTAI-004** | `error` | `error` | (d) Zero warnings é o portão canônico de verificação (GOST §8): a esteira é o contrato de qualidade entre as camadas. |
+| **KOLLONTAI-005** | `error` | **`warn`** | Forma: formatação determinística é convenção de estilo verificável; divergência não quebra ciclo, segurança nem contrato. |
+| **KOLLONTAI-006** | `error` | `error` | (c) Cabeçalhos de segurança HTTP são proteção ativa do site publicado. |
+| **KOLLONTAI-007** | `error` | `error` | (c) Usuário desprivilegiado em compose é contenção de dano de execução. |
+| **KOLLONTAI-008** | `error` | `error` | (d) O healthcheck é o contrato de prontidão que o orquestrador consome para decidir o estado do serviço. |
+| **KOLLONTAI-009** | `error` | `error` | (c) Usuário desprivilegiado em Dockerfile é contenção de dano de execução. |
+| **KOLLONTAI-010** | `error` | `error` | (d) Contrato de API é, por definição, contrato com consumidores. |
+| **KOLLONTAI-011** | `error` | **`warn`** | Forma e linguagem: a tabela de termos é curadoria de vocabulário da norma; violação não quebra ciclo, segurança nem contrato técnico. |
+| **KOLLONTAI-012** | `error` | `error` | (d) Artefato que nasce quebrado (SIGSEGV/panic) rompe o contrato de entrega com quem o consome. |
+| **KOLLONTAI-013** | `error` | `error` | (d) Paridade matemática de chaves (GOST §11.1) é o contrato de internacionalização com as demais línguas. |
+| **KOLLONTAI-014** | `error` | **`warn`** | Forma e apresentação: propriedades lógicas CSS e RTL organizam a renderização; divergência não quebra ciclo, segurança nem contrato. |
+| **KOLLONTAI-015** | `error` | **`warn`** | Forma e apresentação: o fallback de idioma do roteador é comportamento de exibição do site; não quebra ciclo, segurança nem contrato. |
+| **KOLLONTAI-016** | `error` | `error` | (d) Dependência por caminho rompe a reprodutibilidade e o contrato de resolução pelos registros. |
+| **KOLLONTAI-017** | `error` | `error` | (d) A matriz de licenciamento (GOST §3) é contrato jurídico com quem recebe e redistribui o software. |
+| **KOLLONTAI-018** | `error` | `error` | (a) Os hooks do Maestro são a fiscalização local do ciclo; sem paridade, os portões de commit perdem a garantia. |
+
 
 ---
 
