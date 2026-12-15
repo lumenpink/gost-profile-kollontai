@@ -3,7 +3,7 @@
 
 [rules.KOLLONTAI-001]
 name = "README-MAX-LINES"
-severity = "error"
+severity = "warn"
 scope = "project"
 docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-001"
 description = "README.md must have at most 50 lines of concise documentation"
@@ -23,7 +23,7 @@ ERR_README_EXCEEDS_50_LINES = "README.md exceeds 50 lines (found {lines} lines).
 
 [rules.KOLLONTAI-002]
 name = "BANNER-DIMENSIONS-AND-RATIO"
-severity = "error"
+severity = "warn"
 scope = "project"
 docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-002"
 description = "Product banner must adhere to canonical 1200x630 dimensions (1.91:1 ratio)"
@@ -89,7 +89,7 @@ ERR_CI_ZERO_WARNINGS_NOT_ENFORCED = "CI workflow does not explicitly enforce zer
 
 [rules.KOLLONTAI-005]
 name = "FORMAT-CHECK-DETERMINISTIC"
-severity = "error"
+severity = "warn"
 scope = "ci"
 docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-005"
 description = "CI workflow must verify deterministic code formatting (fmt --check)"
@@ -221,7 +221,7 @@ ERR_OPENAPI_SPEC_INVALID = "API contract schema in '{file}' must declare OpenAPI
 
 [rules.KOLLONTAI-011]
 name = "FORBIDDEN-TERMS"
-severity = "error"
+severity = "warn"
 scope = "docs"
 docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-011"
 description = "Documentation and markdown files must not contain prohibited terms"
@@ -288,7 +288,7 @@ ERR_INTL_PARITY_MISMATCH = "Translation dictionaries do not share key parity for
 
 [rules.KOLLONTAI-014]
 name = "RTL-LOGICAL-PROPERTIES-AUDIT"
-severity = "error"
+severity = "warn"
 scope = "project"
 docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-014"
 description = "CSS logical properties and dir=rtl must be used when RTL languages are declared"
@@ -323,7 +323,7 @@ ERR_RTL_SUPPORT_MISSING = "RTL language declared in .gost/profile.toml but site 
 
 [rules.KOLLONTAI-015]
 name = "I18N-SITE-FALLBACK-ENGLISH"
-severity = "error"
+severity = "warn"
 scope = "project"
 docs_url = "https://kollontai.2lp.in/2.3.0/rules/KOLLONTAI-015"
 description = "Client router must adopt English (en) as default fallback when visitor browser language is unavailable"

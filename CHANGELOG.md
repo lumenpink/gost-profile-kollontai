@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Documentation
+- **spec:** severidades do catálogo Kollontai reclassificadas pela diretriz em camadas da GOST (§17) — 6 regras para `warn` (001, 002, 005, 011, 014, 015), 12 mantidas em `error`, coluna Severidade no §10 e nova §10.1 com antes/depois e justificativas; snapshot `site/2.3.0/RULES.*` sincronizado no próprio ticket (decisão A) (closes #33)
+
 ## [0.1.0] - 2026-12-15
 
 ### Features
