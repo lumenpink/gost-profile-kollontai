@@ -316,6 +316,44 @@ Para forjas de pacotes que rejeitam sobrescrita direta de arquivos com o mesmo n
 * Antes de executar o envio (`PUT`) para aliases mutáveis (`latest-dev`, `${BASE_VERSION}-dev`, `latest`), a esteira deve executar uma limpeza prévia com deleção idempotente (`curl -s -X DELETE ... || true`).
 * Essa prática previne falhas espúrias de publicação e assegura que a forja atualize o ponteiro do alias sem interrupções.
 
+### 5.5 Workflow Canônico de Artefatos Compilados
+
+Crates são **fonte** (GOST §10.6); artefato compilado é **outra camada**, com workflow canônico próprio — este é o formato tático da norma da camada (GOST §10.8, lumen/gost#66):
+
+* **Job de artefato junto dos checks:** no mesmo arquivo `.github/workflows/ci.yml` da §5.1, no mesmo workflow e no mesmo commit — o job de artefato declara `needs: [test]`: **artefato só nasce de commit com checks verdes**.
+* **Release no GitHub com o token embutido:** o job compila o artefato e o anexa a uma release **no próprio GitHub**, autenticado pelo token embutido do Actions (`github.token`), de escopo restrito àquele repositório. **Nenhuma credencial pessoal participa do fluxo, em nenhum passo.**
+* **Canal estável:** a release é criada **somente na tag** (`v*`), com os artefatos daquela versão.
+* **Canal `dev`:** **uma única prerelease rolante**, atualizada a cada publicação dev — sem acumular prereleases antigas: a rolante é substituída sobre o commit novo.
+* **Redistribuição pelo Kombinat:** release pública é download público sem autenticação; o **Kombinat** busca o artefato na release e o redistribui aos destinos de casa declarados na entrega (`delivery.toml`) — a Banca e os demais destinos seguem como vitrines de casa.
+* **Exclusões explícitas:** imagens de contêiner estão **fora** deste workflow — publicam direto no GHCR (§5.2) e os destinos só puxam no deploy; pacotes de site também estão **fora** — seguem no registro da casa via Gossnab, em fluxo próprio.
+* **Aplicabilidade:** o formato cobre, sem credencial pessoal em nenhum passo, os casos do inventário da GOST §10.8 — o APK da La Craia (→ Banca → índice da Pratilera, com canal `dev` contínuo), a biblioteca C-ABI do lunokhod (`.so`) e os binários das ferramentas (→ Banca).
+
+```yaml
+  artifacts:
+    name: "Build Artifacts & GitHub Release"
+    # Mesma guarda do arquivo de checks (§5.1): sem disparo pela Forgejo.
+    if: github.server_url == 'https://github.com'
+    needs: [test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # somente o token embutido do Actions, escopo deste repo
+    steps:
+      - name: "Checkout Code"
+        uses: actions/checkout@v4
+      - name: "Compile Artifacts"
+        run: cccp ci build-artifacts
+      - name: "Publish Release (stable on tag, rolling prerelease on dev)"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            gh release create "${{ github.ref_name }}" dist/* --title "${{ github.ref_name }}"
+          else
+            gh release delete dev --yes || true
+            gh release create dev dist/* --prerelease --title "dev (rolante)"
+          fi
+```
+
 ---
 
 ## 6. Vitrine Web, Internacionalização e Gerador de Banners
