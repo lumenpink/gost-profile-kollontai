@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Documentation
+- **spec:** cascata de versões da revisão 2026-12 — Kollontai 2.4.0 herdando a GOSPLAN 1.2.0, snapshot `site/2.4.0` (com `languages/`) e `UPGRADE.md` encadeado (`replaces` 2.3.0, `valid_since` 2.1.0) (ref lumen/gost#55)
 - **spec:** severidades do catálogo Kollontai reclassificadas pela diretriz em camadas da GOST (§17) — 6 regras para `warn` (001, 002, 005, 011, 014, 015), 12 mantidas em `error`, coluna Severidade no §10 e nova §10.1 com antes/depois e justificativas; snapshot `site/2.3.0/RULES.*` sincronizado no próprio ticket (decisão A) (closes #33)
 - **spec:** workflow canônico reescrito em dois caminhos (§5) — arquivo de checks em `.github/workflows` com a guarda `server_url` e publicação pelos serviços de casa (Gossnab/Kombinat/`cccp release`), com o publish via `.forgejo/workflows` aposentado e imagens no GHCR; snapshot `site/2.3.0/RULES.md` sincronizado no próprio ticket (decisão A) (closes #34)
 - **spec:** workflow canônico de artefatos compilados descrito (nova §5.5) — job junto dos checks, release no GitHub com o token embutido do Actions, estável só na tag, dev em prerelease rolante única e redistribuição pelo Kombinat; snapshot `site/2.3.0/RULES.md` sincronizado no próprio ticket (decisão A) (closes #35)
