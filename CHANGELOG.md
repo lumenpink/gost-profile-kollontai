@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.1.1] - 2026-12-16
+
+### Documentation
+- workflow canonico de artefatos compilados (closes #35 - ph9)
+- workflow canonico de artefatos compilados release e prerelease rolante (ref #35 - ph3)
+- workflow canonico em dois caminhos checks fora publica em casa (closes #34 - ph9)
+- workflow canonico em dois caminhos checks no github publica em casa (ref #34 - ph3)
+- aplicar severidades em camadas ao catalogo kollontai (closes #33 - ph9)
+- sincronizar snapshot site/2.3.0 com o catalogo reclassificado (ref #33 - ph8)
+- aplicar severidades em camadas ao catalogo kollontai (ref #33 - ph3)
+
+### Maintenance
+- cascata de versões — Kollontai 2.4.0 (elo Kollontai do lumen/gost#55)' (#40) from chore/gost55-cascata-kollontai-2-4-0 into main
+- cascata de versoes: Kollontai 2.4.0 herdando GOSPLAN 1.2.0, snapshot site/2.4.0 e UPGRADE.md encadeado (ref lumen/gost#55)
+- workflow canônico de artefatos compilados (closes #35)' (#39) from docs/35-workflow-canonico-de-artefatos-release-estavel-na-tag-prerelease-rolante-pro-dev into main
+- workflow canônico em dois caminhos — checks no .github, publica em casa (closes #34)' (#38) from docs/34-workflow-canonico-em-dois-arquivos-checks-no-github-publish-no-forgejo into main
+- aplicar severidades em camadas ao catálogo Kollontai (closes #33)' (#37) from docs/33-aplicar-severidades-em-camadas-ao-catalogo-kollontai into main
+- deploy-site somente em tag v* (lumen/gost#57)' (#36) from ci/gost57-deploy-site-so-tag into main
+- deploy-site somente em tag v* (ref lumen/gost#57)
+
 ## [Unreleased]
 
 ### Documentation
