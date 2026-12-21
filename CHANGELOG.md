@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.2] - 2026-12-21
+
+### Maintenance
+- cascata de versões — Kollontai 2.5.0 (elo Kollontai do lumen/gost#106)' (#44) from chore/gost106-cascata-kollontai-2-5-0 into main
+- pular no espelho o teste que exige lunokhod, coberto pela esteira da forja (ref lumen/gost#106)
+- atualizar testes de versao para Kollontai 2.5.0 (ref lumen/gost#106 - ph8)
+- cascata de versoes: Kollontai 2.5.0 herdando GOSPLAN 1.3.0, snapshot site/2.5.0 e UPGRADE.md encadeado (ref lumen/gost#106)
+- espelho de checks no GitHub, molde do lumen/gost#104 (ref lumen/gost#106)
+
 ## [0.1.1] - 2026-12-16
 
 ### Documentation
