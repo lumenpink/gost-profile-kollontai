@@ -1,15 +1,15 @@
 ---
 standard: "kollontai"
 tier: "tactical"
-version: "2.4.0"
+version: "2.5.0"
 locale: "pt-br"
 authority: "Standards Committee"
-published_at: "2026-12-16"
+published_at: "2026-12-21"
 inherits_from:
   standard: "gosplan"
   tier: "strategic"
-  version: "1.2.0"
-  base_url: "https://gosplan.2lp.in/1.2.0/"
+  version: "1.3.0"
+  base_url: "https://gosplan.2lp.in/1.3.0/"
 ---
 
 # Perfil de Implementação GOST: Kollontai
@@ -400,7 +400,7 @@ Todo repositório declara seu perfil folha, versão imutável, linguagens e idio
 ```toml
 # .gost/profile.toml
 url = "https://kollontai.2lp.in"
-version = "2.4.0"
+version = "2.5.0"
 languages = ["rust"]
 locales = ["pt-br", "en"]
 ```
@@ -512,5 +512,5 @@ A autoridade tática de homologação de toolchains, compiladores e convenções
 - **PHP:** `languages/php.md` — PHP 8.5+ canônico, compatibilidade reversa 8.2+ e `declare(strict_types=1);`.
 - **R:** `languages/r.md` — R 4.3+ e reprodutibilidade matemática absoluta.
 
-As especificações de linguagem possuem versionamento SemVer subordinado à norma tática e são publicadas sob `https://kollontai.2lp.in/2.4.0/languages/<lang>.md`.
+As especificações de linguagem possuem versionamento SemVer subordinado à norma tática e são publicadas sob `https://kollontai.2lp.in/2.5.0/languages/<lang>.md`.
 

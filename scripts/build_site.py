@@ -19,7 +19,7 @@ with open(SRC_MD, "r", encoding="utf-8") as f:
     md_content = f.read()
 
 ver_match = re.search(r'^version:\s*"([^"]+)"', md_content, re.MULTILINE)
-PROFILE_VERSION = ver_match.group(1) if ver_match else "2.4.0"
+PROFILE_VERSION = ver_match.group(1) if ver_match else "2.5.0"
 gosplan_match = re.search(r'base_url:\s*"([^"]+)"', md_content)
 GOSPLAN_BASE_URL = gosplan_match.group(1).rstrip("/") if gosplan_match else "https://gosplan.2lp.in/1.1.0"
 
