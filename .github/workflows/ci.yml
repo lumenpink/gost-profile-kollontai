@@ -27,6 +27,14 @@ jobs:
       - name: "Run Normative Spec Audits & Tests"
         run: |
           for test_script in tests/*.sh; do
+            # test_kollontai_018_ci_bypass.sh exige o binario lunokhod (presente
+            # na imagem gost-ci da forja, ausente no runner do GitHub); instalar
+            # em workflow violaria a CI hermetica. Ele segue coberto pela
+            # esteira da forja; aqui roda o restante integral da suite.
+            if [ "$test_script" = "tests/test_kollontai_018_ci_bypass.sh" ]; then
+              echo "Skipping $test_script (requer lunokhod; coberto na forja)"
+              continue
+            fi
             echo "Running $test_script..."
             bash "$test_script"
           done
