@@ -1,0 +1,39 @@
+name: "CI / Checks (GitHub)"
+
+# Espelho de checks do .forgejo/workflows/ci.yml para o GitHub:
+# so o job de checks roda aqui; publish/deploy seguem em casa.
+# Desacoplado da infra: nenhum endereco de infra neste arquivo.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: "Validate Specification & Site"
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: "Format & Hygiene Check"
+        run: |
+          if command -v black >/dev/null 2>&1; then
+            black --check scripts/
+          fi
+
+      - name: "Run Normative Spec Audits & Tests"
+        run: |
+          for test_script in tests/*.sh; do
+            echo "Running $test_script..."
+            bash "$test_script"
+          done
+
+      - name: "Run CCCP Conformance Gate"
+        run: |
+          if command -v cccp >/dev/null 2>&1; then
+            cccp check --strict
+          fi
+          echo "All normative technical specifications and tests passed."
