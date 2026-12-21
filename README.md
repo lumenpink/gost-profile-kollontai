@@ -1,6 +1,6 @@
 # gost-profile-kollontai
 
-Perfil Tático de Infraestrutura e Ferramental **Kollontai** (`2.4.0`), subordinado ao **[GOSPLAN 1.2.0](https://gosplan.2lp.in/1.2.0/RULES.md)** e à norma **[GOST 3.2.0](https://gost.2lp.in/3.2.0/RULES.md)**.
+Perfil Tático de Infraestrutura e Ferramental **Kollontai** (`2.5.0`), subordinado ao **[GOSPLAN 1.3.0](https://gosplan.2lp.in/1.3.0/RULES.md)** e à norma **[GOST 3.3.0](https://gost.2lp.in/3.3.0/RULES.md)**.
 
 ## 📌 Como Usar no Padrão GOST v3
 
@@ -8,7 +8,7 @@ Declare o perfil, a versão imutável e as linguagens em `.gost/profile.toml`:
 
 ```toml
 url = "https://kollontai.2lp.in"
-version = "2.4.0"
+version = "2.5.0"
 languages = ["shell", "rust", "php"]
 ```
 
@@ -16,10 +16,10 @@ Provisione ou monte a especificação local com `cccp gost setup` / `cccp profil
 
 ## 📄 Artefatos Versionados
 
-- **Especificação (`2.4.0`):** [`kollontai.2lp.in/2.4.0/RULES.md`](https://kollontai.2lp.in/2.4.0/RULES.md) · [`profile.md`](./profile.md)
-- **Regras Declarativas:** [`kollontai.2lp.in/2.4.0/RULES.toml`](https://kollontai.2lp.in/2.4.0/RULES.toml) · [`rules.toml`](./rules.toml)
+- **Especificação (`2.5.0`):** [`kollontai.2lp.in/2.4.0/RULES.md`](https://kollontai.2lp.in/2.5.0/RULES.md) · [`profile.md`](./profile.md)
+- **Regras Declarativas:** [`kollontai.2lp.in/2.4.0/RULES.toml`](https://kollontai.2lp.in/2.5.0/RULES.toml) · [`rules.toml`](./rules.toml)
 - **Catálogo de Versões:** [`kollontai.2lp.in/versions.json`](https://kollontai.2lp.in/versions.json)
-- **Guia de Migração:** [`kollontai.2lp.in/2.4.0/UPGRADE.md`](https://kollontai.2lp.in/2.4.0/UPGRADE.md)
+- **Guia de Migração:** [`kollontai.2lp.in/2.4.0/UPGRADE.md`](https://kollontai.2lp.in/2.5.0/UPGRADE.md)
 
 ## ⚖️ Licença
 
